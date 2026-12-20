@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   CineVault design tokens (from cinevault_design_system.md)
+   Tailwind v4 reads these and generates the matching utilities,
+   e.g. bg-surface-card, text-on-surface-muted, p-gutter-md, text-title-md
+------------------------------------------------------------------- */
+@theme {
+  --color-primary: #E50914;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #B91C1C;
+  --color-primary-container: #3B1219;
+  --color-on-primary-container: #FECACA;
+
+  --color-surface: #101827;
+  --color-on-surface: #F9FAFB;
+  --color-surface-secondary: #151D2B;
+  --color-surface-card: #243044;
+  --color-on-surface-card: #F9FAFB;
+  --color-surface-elevated: #2D3B52;
+  --color-on-surface-muted: #9CA3AF;
+  --color-outline: #2E3B52;
+  --color-outline-strong: #475569;
+
+  --color-rating: #FACC15;
+  --color-on-rating: #101827;
+  --color-success: #10B981;
+  --color-on-success: #042F2E;
+  --color-success-container: #064E3B;
+  --color-on-success-container: #A7F3D0;
+  --color-warning: #F59E0B;
+  --color-on-warning: #101827;
+  --color-warning-container: #451A03;
+  --color-on-warning-container: #FDE68A;
+  --color-error: #EF4444;
+  --color-on-error: #1C1C1C;
+  --color-error-container: #450A0A;
+  --color-on-error-container: #FECACA;
+  --color-info: #38BDF8;
+  --color-on-info: #082F49;
+  --color-info-container: #0C4A6E;
+  --color-on-info-container: #BAE6FD;
+
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 40px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 46px;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-lg: 30px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+  --text-headline-sm: 18px;
+  --text-headline-sm--line-height: 24px;
+  --text-headline-sm--letter-spacing: -0.15px;
+  --text-headline-sm--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 21px;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--font-weight: 400;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.25px;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.3px;
+  --text-label-sm--font-weight: 500;
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--font-weight: 500;
+
+  --ease-poster-zoom: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+/* Motion durations from the design system (150 / 300 / 240 / 160 ms) */
+@utility duration-state-change { transition-duration: 150ms; }
+@utility duration-poster-zoom { transition-duration: 300ms; }
+@utility duration-surface-enter { transition-duration: 240ms; }
+@utility duration-surface-exit { transition-duration: 160ms; }
+
+/* The design uses an 8px default radius (rounded). */
+@utility rounded { border-radius: 8px; }
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.6; }
+  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  select option { background-color: var(--color-surface-card); color: var(--color-on-surface); }
+  input[type="date"], input[type="number"] { color-scheme: dark; }
+}
+
+@layer components {
+  /* Shared form control look (inputs, selects, textareas) */
+  .cv-input {
+    width: 100%;
+    background-color: var(--color-surface-secondary);
+    border: 1px solid var(--color-outline);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--color-on-surface);
+    transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+  }
+  .cv-input::placeholder { color: var(--color-on-surface-muted); }
+  .cv-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
+  .cv-input[aria-invalid="true"] { border-color: var(--color-error); }
+}
+
+/* Skeleton shimmer, animates opacity only (design: transform/opacity/color) */
+@keyframes cv-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.cv-skeleton { animation: cv-pulse 1.4s ease-in-out infinite; background-color: var(--color-surface-card); }
+
+@keyframes cv-surface-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+.cv-surface-in { animation: cv-surface-in 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+@keyframes cv-toast-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.cv-toast-in { animation: cv-toast-in 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Recharts draws axis labels as SVG text; give them the design-system fonts. */
+.recharts-text, .recharts-tooltip-wrapper { font-family: var(--font-mono); }
+.recharts-tooltip-wrapper { font-family: var(--font-body); }
