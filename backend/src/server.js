@@ -544,13 +544,31 @@ app.get("/api/statistics", async (req, res) => {
       0
     );
 
+    // GENRE DISTRIBUTION - COUNT EACH GENRE SEPARATELY
     const genreDistribution = {};
 
     movies.forEach((movie) => {
-      const genre = movie.genre || "Unknown";
+      const genres = (movie.genre || "")
+        .split(",")
+        .map((genre) => genre.trim())
+        .filter(Boolean);
 
-      genreDistribution[genre] =
-        (genreDistribution[genre] || 0) + 1;
+      const uniqueGenres = [
+        ...new Map(
+          genres.map((genre) => [genre.toLowerCase(), genre])
+        ).values()
+      ];
+
+      (uniqueGenres.length ? uniqueGenres : ["Unknown"]).forEach((genre) => {
+        const existingGenre = Object.keys(genreDistribution).find(
+          (key) => key.toLowerCase() === genre.toLowerCase()
+        );
+
+        const genreName = existingGenre || genre;
+
+        genreDistribution[genreName] =
+          (genreDistribution[genreName] || 0) + 1;
+      });
     });
 
     return res.status(200).json({
