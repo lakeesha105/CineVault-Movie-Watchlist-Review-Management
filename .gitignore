@@ -35,3 +35,5 @@ Thumbs.db
 
 # Temporary movie data
 movies_merged_temp.json
+
+backend/recover-movies.js
